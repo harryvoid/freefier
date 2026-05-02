@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF News — Latest Updates</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fire:#ff4500;--orange:#ff6a00;--gold:#ffd700;--cyan:#00f5ff;--pink:#ff006e;--blue:#0088ff;--dark:#040810;--dark2:#080f1a;--dark3:#0d1928;--card:#0d1218;--border:rgba(0,245,255,0.15);--text:#e0e8f0;--muted:#8899aa;--font-hud:'Orbitron',monospace;--font-body:'Rajdhani',sans-serif;--font-mono:'Share Tech Mono',monospace}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--dark);color:var(--text);overflow-x:hidden;cursor:none;font-size:16px}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,.007) 2px,rgba(0,245,255,.007) 4px);pointer-events:none;z-index:9990}
+.cursor{position:fixed;width:12px;height:12px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--cyan),0 0 35px rgba(0,245,255,0.5)}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--blue);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.7}
+.cursor-ring.active{width:60px;height:60px;border-color:var(--cyan);opacity:1}
+
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(4,8,16,0.96);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:65px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:2em;color:var(--fire);text-decoration:none;letter-spacing:4px;text-shadow:0 0 20px var(--fire)}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-family:var(--font-hud);color:var(--muted);text-decoration:none;padding:8px 14px;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--cyan);transition:all .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-links a:hover::after,.nav-links a.active::after{left:14px;right:14px}
+.nav-cta{font-family:var(--font-hud);font-size:.65rem;font-weight:700;letter-spacing:2px;color:#000!important;background:var(--cyan);padding:9px 22px!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);text-transform:uppercase}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--fire)!important;color:#fff!important}
+
+/* HERO */
+.page-hero{padding:130px 40px 70px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(0,245,255,.06),transparent),linear-gradient(to bottom,var(--dark2),var(--dark))}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,245,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,136,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:1300px;margin:0 auto;text-align:center}
+.page-tag{font-family:var(--font-mono);font-size:.75rem;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.page-tag::before{content:'//';color:rgba(0,245,255,.4)}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);color:#fff;line-height:.9;letter-spacing:4px}
+.page-title .accent{color:var(--cyan);text-shadow:0 0 40px rgba(0,245,255,.5)}
+.page-sub{font-size:1.15rem;color:var(--muted);margin:20px auto 0;max-width:500px;line-height:1.6}
+
+/* FEATURED NEWS */
+.news-section{padding:70px 40px;max-width:1400px;margin:0 auto}
+.featured-article{background:var(--card);border:1px solid rgba(0,245,255,.2);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));overflow:hidden;margin-bottom:50px;display:grid;grid-template-columns:1fr 1fr;transition:all .4s}
+.featured-article:hover{border-color:var(--cyan);box-shadow:0 20px 60px rgba(0,245,255,.08)}
+.featured-img{background:linear-gradient(135deg,#001a2a,#040810);display:flex;align-items:center;justify-content:center;font-size:8rem;min-height:300px;position:relative;overflow:hidden}
+.featured-img-bg{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(0,245,255,.1),transparent 60%)}
+.featured-badge{position:absolute;top:20px;left:20px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;padding:6px 14px;background:var(--fire);color:#fff;clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);text-transform:uppercase}
+.featured-body{padding:40px}
+.article-cat{font-family:var(--font-mono);font-size:.65rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.article-title{font-family:var(--font-hud);font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:14px;line-height:1.2}
+.article-excerpt{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:24px}
+.article-meta{display:flex;align-items:center;gap:20px;font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-bottom:24px}
+.meta-dot{width:3px;height:3px;background:var(--muted);border-radius:50%}
+.btn-read{font-family:var(--font-hud);font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#000;background:var(--cyan);border:none;padding:10px 24px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);cursor:pointer;transition:.2s;text-decoration:none;display:inline-block}
+.btn-read:hover{background:var(--fire);color:#fff}
+
+/* FILTERS */
+.filters{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{font-family:var(--font-hud);font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:none;padding:10px 20px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);cursor:pointer;transition:.2s}
+.filter-btn.active,.filter-btn:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(0,245,255,.06)}
+
+/* NEWS GRID */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.news-card{background:var(--card);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);overflow:hidden;transition:all .4s;text-decoration:none;color:inherit;display:block}
+.news-card:hover{border-color:var(--cyan);box-shadow:0 16px 40px rgba(0,245,255,.1);transform:translateY(-5px)}
+.news-card-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.news-card:hover .news-card-img-bg{transform:scale(1.08)}
+.news-card-img-bg{position:absolute;inset:0;transition:transform .5s}
+.news-tag-overlay{position:absolute;top:12px;left:12px;font-family:var(--font-mono);font-size:.58rem;letter-spacing:2px;padding:4px 10px;background:var(--dark);border:1px solid var(--border);color:var(--cyan);clip-path:polygon(3px 0,100% 0,100% calc(100% - 3px),calc(100% - 3px) 100%,0 100%,0 3px);text-transform:uppercase}
+.news-card-body{padding:18px 20px 22px}
+.nc-cat{font-family:var(--font-mono);font-size:.6rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.nc-title{font-family:var(--font-hud);font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+.nc-excerpt{color:var(--muted);font-size:.85rem;line-height:1.5;margin-bottom:14px}
+.nc-meta{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);display:flex;gap:12px}
+.nc-read{color:var(--cyan);font-family:var(--font-hud);font-size:.6rem;margin-top:12px;letter-spacing:1px;display:flex;align-items:center;gap:6px;transition:gap .3s}
+.news-card:hover .nc-read{gap:12px}
+
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:40px;text-align:center}
+.footer-bottom{font-family:var(--font-mono);font-size:.75rem;color:#445566}
+.footer-bottom span{color:var(--cyan)}
+.btt{position:fixed;bottom:30px;right:30px;width:46px;height:46px;background:var(--cyan);color:#000;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);z-index:200;text-decoration:none;opacity:0;visibility:hidden;transition:.3s}
+.btt.show{opacity:1;visibility:visible}
+.btt:hover{background:var(--fire);color:#fff}
+[data-r]{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+[data-r=left]{transform:translateX(-30px)}[data-r=right]{transform:translateX(30px)}[data-r].on{opacity:1;transform:translate(0)}
+@media(max-width:900px){.featured-article{grid-template-columns:1fr}.news-section{padding:60px 20px}}
+@media(max-width:600px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="Home.html" class="brand">FREE<span>FIRE</span></a>
+    <ul class="nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="news.html" class="active">News</a></li>
+      <li><a href="upcoming.html">Upcoming</a></li>
+      <li><a href="ff-online.html">FF Online</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="#" class="nav-cta">📰 Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="page-tag">OB48 Latest</div>
+    <h1 class="page-title">FF <span class="accent">NEWS</span></h1>
+    <p class="page-sub">Patch notes, character updates, balance changes and the latest game-changing announcements.</p>
+  </div>
+</div>
+
+<div class="news-section">
+
+  <!-- FEATURED -->
+  <div class="featured-article" data-r="bottom">
+    <div class="featured-img">
+      <div class="featured-img-bg"></div>
+      <div class="featured-badge">🔥 Breaking</div>
+      <span style="position:relative;z-index:1">⚡</span>
+    </div>
+    <div class="featured-body">
+      <div class="article-cat">Patch Notes</div>
+      <div class="article-title">OB48 Update — New Characters, Weapons & Map Changes</div>
+      <div class="article-excerpt">The biggest update of 2026 has arrived. Two new characters with game-changing abilities, three new weapon skins, massive map rework of Bermuda, and critical balance changes to ranked mode. Everything you need to know about OB48.</div>
+      <div class="article-meta">
+        <span>By MG ESPORT Team</span>
+        <span class="meta-dot"></span>
+        <span>May 1, 2026</span>
+        <span class="meta-dot"></span>
+        <span>8 min read</span>
+      </div>
+      <a href="#" class="btn-read">Read Full Article →</a>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active">All News</button>
+    <button class="filter-btn">Patch Notes</button>
+    <button class="filter-btn">Characters</button>
+    <button class="filter-btn">Weapons</button>
+    <button class="filter-btn">Events</button>
+    <button class="filter-btn">Esports</button>
+  </div>
+
+  <div class="news-grid">
+    <a href="#" class="news-card" data-r="left">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#1a0500,#040810)"></div>
+        <div class="news-tag-overlay">🆕 NEW</div>
+        <span style="position:relative;z-index:1">🦸</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Characters</div>
+        <div class="nc-title">New Character "Blaze" — Skills & Abilities Revealed</div>
+        <div class="nc-excerpt">Blaze is a fire-powered support character with the unique ability to create temporary fire walls and boost squad movement speed.</div>
+        <div class="nc-meta"><span>Apr 29, 2026</span><span>4 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="#" class="news-card" data-r="bottom">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#001a05,#040810)"></div>
+        <div class="news-tag-overlay">⚖️ BALANCE</div>
+        <span style="position:relative;z-index:1">🔫</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Weapons</div>
+        <div class="nc-title">OB48 Weapon Balance — M1887 Nerfed, AWM Buffed</div>
+        <div class="nc-excerpt">Major weapon rebalancing shakes up the meta. M1887 range reduced, AWM reload speed improved. Full patch notes inside.</div>
+        <div class="nc-meta"><span>Apr 28, 2026</span><span>6 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="#" class="news-card" data-r="right">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#00051a,#040810)"></div>
+        <div class="news-tag-overlay">🗺 MAP</div>
+        <span style="position:relative;z-index:1">🗺️</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Map Update</div>
+        <div class="nc-title">Bermuda Rework — New Zones, Loot & Drop Rates</div>
+        <div class="nc-excerpt">The beloved Bermuda map gets a massive overhaul with 3 new areas, improved loot distribution and redesigned safe zones.</div>
+        <div class="nc-meta"><span>Apr 27, 2026</span><span>5 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="#" class="news-card" data-r="left">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#1a1000,#040810)"></div>
+        <div class="news-tag-overlay">🏆 ESPORTS</div>
+        <span style="position:relative;z-index:1">🏆</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Esports</div>
+        <div class="nc-title">World Series 2026 — Teams Confirmed & Schedule Released</div>
+        <div class="nc-excerpt">All 48 competing teams have been confirmed. Group stage schedule, broadcast details and prize pool breakdown revealed.</div>
+        <div class="nc-meta"><span>Apr 25, 2026</span><span>7 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="#" class="news-card" data-r="bottom">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#0a0020,#040810)"></div>
+        <div class="news-tag-overlay">🎯 RANKED</div>
+        <span style="position:relative;z-index:1">🎯</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Ranked Mode</div>
+        <div class="nc-title">Ranked Season Reset — New Heroic Rewards Announced</div>
+        <div class="nc-excerpt">Season 2026 ranked resets today. Exclusive Heroic border, animated profile card and 500 diamonds for Heroic+ players.</div>
+        <div class="nc-meta"><span>Apr 24, 2026</span><span>3 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="#" class="news-card" data-r="right">
+      <div class="news-card-img">
+        <div class="news-card-img-bg" style="background:linear-gradient(135deg,#001520,#040810)"></div>
+        <div class="news-tag-overlay">📱 COLLAB</div>
+        <span style="position:relative;z-index:1">🤝</span>
+      </div>
+      <div class="news-card-body">
+        <div class="nc-cat">Collaboration</div>
+        <div class="nc-title">Free Fire × Major Anime Collab Coming in June 2026</div>
+        <div class="nc-excerpt">An epic crossover collaboration is set to arrive in June. Limited edition skins, emotes and exclusive story mode revealed.</div>
+        <div class="nc-meta"><span>Apr 22, 2026</span><span>4 min read</span></div>
+        <div class="nc-read">Read More <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">© 2026 <span>Free Fire Fan Hub</span> — MG ESPORT. All rights reserved.</div>
+</footer>
+<a href="#" class="btt" id="btt">↑</a>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80)});
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('active'));el.addEventListener('mouseleave',()=>ring.classList.remove('active'))});
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>300));
+btt.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('[data-r]').forEach(el=>obs.observe(el));
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')})});
+</script>
+</body>
+</html>

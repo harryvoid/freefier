@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF Shop — Diamond Store</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--fire:#ff4500;--orange:#ff6a00;--gold:#ffd700;--cyan:#00f5ff;--pink:#ff006e;--dark:#040810;--dark2:#080f1a;--dark3:#0d1928;--card:#0d1218;--border:rgba(0,245,255,0.15);--border-fire:rgba(255,69,0,0.25);--text:#e0e8f0;--muted:#8899aa;--font-hud:'Orbitron',monospace;--font-body:'Rajdhani',sans-serif;--font-mono:'Share Tech Mono',monospace}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--dark);color:var(--text);overflow-x:hidden;cursor:none;font-size:16px}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,.007) 2px,rgba(0,245,255,.007) 4px);pointer-events:none;z-index:9990}
+.cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 18px var(--gold),0 0 35px rgba(255,215,0,0.5);transition:background .2s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.7}
+.cursor-ring.active{width:60px;height:60px;border-color:var(--gold);opacity:1;box-shadow:0 0 20px rgba(255,215,0,0.4)}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(4,8,16,0.96);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 36px;height:65px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:2em;color:var(--fire);text-decoration:none;letter-spacing:4px;text-shadow:0 0 20px var(--fire)}
+.brand span{color:var(--cyan)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-family:var(--font-hud);color:var(--muted);text-decoration:none;padding:8px 14px;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:50%;right:50%;height:1px;background:var(--gold);transition:all .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{left:14px;right:14px}
+.nav-cta{font-family:var(--font-hud);font-size:.65rem;font-weight:700;letter-spacing:2px;color:#000!important;background:linear-gradient(135deg,var(--gold),var(--orange));padding:9px 22px!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:0 0 20px rgba(255,215,0,0.4);text-transform:uppercase}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--cyan)!important}
+
+/* HERO */
+.page-hero{padding:130px 40px 70px;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(255,215,0,.06),transparent),linear-gradient(to bottom,var(--dark2),var(--dark))}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,215,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:1300px;margin:0 auto;text-align:center}
+.page-tag{font-family:var(--font-mono);font-size:.75rem;color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.page-tag::before{content:'//';color:rgba(255,215,0,.4)}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);color:#fff;line-height:.9;letter-spacing:4px}
+.page-title .accent{color:var(--gold);text-shadow:0 0 40px rgba(255,215,0,.5)}
+.page-sub{font-size:1.15rem;color:var(--muted);margin:20px auto 0;max-width:500px;line-height:1.6}
+
+/* DIAMOND TICKER */
+.d-ticker{background:linear-gradient(90deg,rgba(255,215,0,.1),rgba(0,245,255,.1),rgba(255,215,0,.1));border-top:1px solid rgba(255,215,0,.2);border-bottom:1px solid rgba(255,215,0,.2);padding:10px 0;overflow:hidden;white-space:nowrap}
+.d-ticker-inner{display:inline-block;animation:dtick 20s linear infinite;font-family:var(--font-mono);font-size:.7rem;color:var(--gold);letter-spacing:3px}
+.d-ticker-inner span{margin:0 40px}
+@keyframes dtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* FILTER TABS */
+.shop-section{padding:70px 40px;max-width:1400px;margin:0 auto}
+.filters{display:flex;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{font-family:var(--font-hud);font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);background:none;padding:10px 20px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);cursor:pointer;transition:.2s}
+.filter-btn.active,.filter-btn:hover{color:var(--gold);border-color:var(--gold);background:rgba(255,215,0,.06)}
+
+/* SHOP GRID */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.shop-card{background:var(--card);border:1px solid var(--border);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);overflow:hidden;transition:all .4s;position:relative;cursor:pointer}
+.shop-card:hover{border-color:var(--gold);box-shadow:0 16px 50px rgba(255,215,0,.12),0 0 30px rgba(255,69,0,.08);transform:translateY(-6px)}
+.card-img{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.card-img-bg{position:absolute;inset:0;transition:transform .5s}
+.shop-card:hover .card-img-bg{transform:scale(1.08)}
+.card-ribbon{position:absolute;top:12px;right:0;background:var(--fire);color:#fff;font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;padding:5px 14px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%)}
+.card-ribbon.new{background:var(--cyan);color:#000}
+.card-ribbon.hot{background:var(--fire)}
+.card-ribbon.sale{background:var(--pink)}
+.emoji-display{position:relative;z-index:1;font-size:4.5rem;filter:drop-shadow(0 0 20px rgba(255,215,0,.4))}
+.card-body{padding:18px 20px 22px}
+.card-type{font-family:var(--font-mono);font-size:.65rem;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.card-name{font-family:var(--font-hud);font-size:1rem;font-weight:700;color:#fff;margin-bottom:8px}
+.card-desc{color:var(--muted);font-size:.85rem;line-height:1.5;margin-bottom:16px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{display:flex;align-items:center;gap:6px}
+.price-icon{font-size:1rem}
+.price-val{font-family:var(--font-hud);font-size:1.2rem;font-weight:900;color:var(--gold)}
+.price-old{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);text-decoration:line-through}
+.btn-buy{font-family:var(--font-hud);font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#000;background:var(--gold);border:none;padding:9px 18px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);cursor:pointer;transition:.2s}
+.btn-buy:hover{background:var(--fire);color:#fff;box-shadow:0 0 20px rgba(255,69,0,.4)}
+
+/* FEATURED DEAL */
+.featured-deal{background:linear-gradient(135deg,rgba(255,215,0,.06),rgba(255,69,0,.06));border:1px solid rgba(255,215,0,.25);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));padding:50px;margin-bottom:60px;display:flex;align-items:center;gap:50px;position:relative;overflow:hidden}
+.deal-badge{position:absolute;top:20px;right:30px;font-family:var(--font-hud);font-size:.6rem;font-weight:700;letter-spacing:3px;color:#000;background:var(--gold);padding:8px 18px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);text-transform:uppercase}
+.deal-icon{font-size:6rem;flex-shrink:0;animation:dealFloat 3s ease-in-out infinite}
+@keyframes dealFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.deal-info h3{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);letter-spacing:2px}
+.deal-info p{color:var(--muted);font-size:1rem;margin:10px 0 20px;max-width:400px;line-height:1.6}
+.deal-price{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.deal-price .new-price{font-family:var(--font-hud);font-size:2.5rem;font-weight:900;color:var(--gold)}
+.deal-price .old-price{font-family:var(--font-mono);color:var(--muted);text-decoration:line-through;font-size:1.1rem}
+.deal-price .discount{background:var(--fire);color:#fff;font-family:var(--font-mono);font-size:.7rem;padding:4px 10px;letter-spacing:2px}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:40px;text-align:center}
+.footer-bottom{font-family:var(--font-mono);font-size:.75rem;color:#445566}
+.footer-bottom span{color:var(--cyan)}
+.btt{position:fixed;bottom:30px;right:30px;width:46px;height:46px;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);z-index:200;text-decoration:none;opacity:0;visibility:hidden;transition:.3s}
+.btt.show{opacity:1;visibility:visible}
+.btt:hover{background:var(--cyan)}
+[data-r]{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+[data-r=left]{transform:translateX(-30px)}[data-r=right]{transform:translateX(30px)}[data-r].on{opacity:1;transform:translate(0)}
+@media(max-width:900px){.shop-section{padding:60px 20px}.featured-deal{flex-direction:column;padding:30px}.nav-links li:not(:last-child){display:none}}
+@media(max-width:600px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="Home.html" class="brand">FREE<span>FIRE</span></a>
+    <ul class="nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="upcoming.html">Upcoming</a></li>
+      <li><a href="ff-online.html">FF Online</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="#" class="nav-cta">💎 Top Up</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="page-tag">Diamond Store</div>
+    <h1 class="page-title">FF <span class="accent">SHOP</span></h1>
+    <p class="page-sub">Exclusive bundles, weapon skins & limited drops. Spend diamonds. Look legendary.</p>
+  </div>
+</div>
+
+<div class="d-ticker">
+  <div class="d-ticker-inner">
+    <span>💎 DIAMOND ROYALE — SPIN FOR EXCLUSIVE SKINS</span>
+    <span>🔥 LIMITED BUNDLE — INFERNO ASSASSIN SET</span>
+    <span>⭐ WEEKLY SALE — 30% OFF SELECTED ITEMS</span>
+    <span>🎯 NEW DROP — PHANTOM WEAPON CRATE</span>
+    <span>💎 DIAMOND ROYALE — SPIN FOR EXCLUSIVE SKINS</span>
+    <span>🔥 LIMITED BUNDLE — INFERNO ASSASSIN SET</span>
+    <span>⭐ WEEKLY SALE — 30% OFF SELECTED ITEMS</span>
+    <span>🎯 NEW DROP — PHANTOM WEAPON CRATE</span>
+  </div>
+</div>
+
+<div class="shop-section">
+
+  <!-- FEATURED DEAL -->
+  <div class="featured-deal" data-r="bottom">
+    <div class="deal-badge">🔥 Hot Deal</div>
+    <div class="deal-icon">👑</div>
+    <div class="deal-info">
+      <h3>Royale Bundle — Inferno King</h3>
+      <p>Complete outfit with jacket, pants, shoes, mask and backpack. Exclusive flame trail effect included. Limited time only.</p>
+      <div class="deal-price">
+        <span class="new-price">💎 899</span>
+        <span class="old-price">💎 1499</span>
+        <span class="discount">-40%</span>
+      </div>
+      <button class="btn-buy" style="padding:12px 28px;font-size:.7rem">Get Bundle Now</button>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active">All Items</button>
+    <button class="filter-btn">Character Bundles</button>
+    <button class="filter-btn">Weapon Skins</button>
+    <button class="filter-btn">Pets</button>
+    <button class="filter-btn">Emotes</button>
+    <button class="filter-btn">Diamond Packs</button>
+  </div>
+
+  <!-- SHOP GRID -->
+  <div class="shop-grid">
+
+    <div class="shop-card" data-r="left">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#1a0500,#040810)"></div>
+        <div class="card-ribbon hot">HOT</div>
+        <div class="emoji-display">🔥</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Character Bundle</div>
+        <div class="card-name">Inferno Assassin Set</div>
+        <div class="card-desc">Full flame outfit with fire trail effect and exclusive lobby animation.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">499</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="bottom">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#001020,#040810)"></div>
+        <div class="card-ribbon new">NEW</div>
+        <div class="emoji-display">⚡</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Weapon Skin</div>
+        <div class="card-name">Thunderstrike AK</div>
+        <div class="card-desc">Legendary AK47 skin with electric animations and kill effect.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">299</span><span class="price-old">💎 450</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="right">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#0a0020,#040810)"></div>
+        <div class="card-ribbon sale">SALE</div>
+        <div class="emoji-display">🐉</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Pet</div>
+        <div class="card-name">Crimson Dragon</div>
+        <div class="card-desc">Rare dragon pet with unique fire-breathing idle animation.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">199</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="left">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#001a10,#040810)"></div>
+        <div class="card-ribbon new">NEW</div>
+        <div class="emoji-display">🎭</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Character Bundle</div>
+        <div class="card-name">Shadow Phantom Set</div>
+        <div class="card-desc">Dark ninja bundle with smoke dash effect and shadow kill animation.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">699</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="bottom">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#1a1000,#040810)"></div>
+        <div class="card-ribbon hot">HOT</div>
+        <div class="emoji-display">💫</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Emote</div>
+        <div class="card-name">Victory Dance X</div>
+        <div class="card-desc">Epic victory emote with confetti and sparkle effects. Booyah!</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">99</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="right">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#100010,#040810)"></div>
+        <div class="card-ribbon sale">SALE</div>
+        <div class="emoji-display">💎</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Diamond Pack</div>
+        <div class="card-name">1000 + 200 Bonus</div>
+        <div class="card-desc">Top up 1000 diamonds and get 200 bonus diamonds absolutely free.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">₹</span><span class="price-val">800</span></div>
+          <button class="btn-buy">Top Up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="left">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#001520,#040810)"></div>
+        <div class="card-ribbon new">NEW</div>
+        <div class="emoji-display">🔱</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Weapon Skin</div>
+        <div class="card-name">Poseidon Shotgun</div>
+        <div class="card-desc">Legendary SPAS skin with ocean wave animation and water kill effect.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">349</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="shop-card" data-r="bottom">
+      <div class="card-img">
+        <div class="card-img-bg" style="background:linear-gradient(135deg,#1a0510,#040810)"></div>
+        <div class="card-ribbon hot">HOT</div>
+        <div class="emoji-display">🦅</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">Pet</div>
+        <div class="card-name">Golden Eagle</div>
+        <div class="card-desc">Premium eagle companion with golden feather animations and attack skills.</div>
+        <div class="card-footer">
+          <div class="card-price"><span class="price-icon">💎</span><span class="price-val">249</span><span class="price-old">💎 399</span></div>
+          <button class="btn-buy">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom">© 2026 <span>Free Fire Fan Hub</span> — MG ESPORT. All rights reserved.</div>
+</footer>
+<a href="#" class="btt" id="btt">↑</a>
+
+<script>
+const cur=document.getElementById('cursor'),ring=document.getElementById('ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80)});
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('active'));el.addEventListener('mouseleave',()=>ring.classList.remove('active'))});
+const btt=document.getElementById('btt');
+window.addEventListener('scroll',()=>btt.classList.toggle('show',scrollY>300));
+btt.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+const obs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target)}}),{threshold:.1});
+document.querySelectorAll('[data-r]').forEach(el=>obs.observe(el));
+document.querySelectorAll('.filter-btn').forEach(btn=>{btn.addEventListener('click',function(){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')})});
+document.querySelectorAll('.btn-buy').forEach(btn=>{btn.addEventListener('click',function(){const orig=this.textContent;this.textContent='✓ Added!';this.style.background='#00ff88';setTimeout(()=>{this.textContent=orig;this.style.background=''},1500)})});
+</script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire — Official Fan Hub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===================================================
+       ROOT — MIXED THEME  (Fire-Orange  +  Neon-Cyan)
+    =================================================== */
+    :root {
+      /* fire palette */
+      --fire:    #ff4500;
+      --orange:  #ff6a00;
+      --gold:    #ffd700;
+      /* neon palette */
+      --cyan:    #00f5ff;
+      --pink:    #ff006e;
+      --yellow:  #ffbe0b;
+      /* neutrals */
+      --dark:    #040810;
+      --dark2:   #080f1a;
+      --dark3:   #0d1928;
+      --card:    #0d1218;
+      --border-fire: rgba(255,69,0,0.25);
+      --border-cyan: rgba(0,245,255,0.15);
+      --border:  rgba(0,245,255,0.15);
+      --text:    #e0e8f0;
+      --muted:   #8899aa;
+      /* fonts */
+      --font-hud:  'Orbitron', monospace;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-mono: 'Share Tech Mono', monospace;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none; /* hide default — custom cursor active */
+      font-size: 1.6rem;
+    }
+
+    /* ================================================
+       CUSTOM CURSOR  (from ff.html)
+    ================================================ */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--fire);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%,-50%);
+      box-shadow: 0 0 18px var(--fire), 0 0 35px rgba(255,69,0,0.5);
+      transition: background 0.2s;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--cyan);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%,-50%);
+      transition: all 0.15s ease;
+      opacity: 0.7;
+    }
+    .cursor-ring.active {
+      width: 60px; height: 60px;
+      border-color: var(--fire);
+      opacity: 1;
+      box-shadow: 0 0 20px rgba(255,69,0,0.4);
+    }
+
+    /* scanline overlay (ff.html) */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 2px,
+        rgba(0,245,255,0.008) 2px, rgba(0,245,255,0.008) 4px
+      );
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    /* ================================================
+       NAV
+    ================================================ */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(4,8,16,0.96);
+      border-bottom: 1px solid var(--border-cyan);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 36px; height: 65px;
+    }
+    .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2em; color: var(--fire);
+      text-decoration: none; letter-spacing: 4px;
+      text-shadow: 0 0 20px var(--fire), 0 0 50px rgba(255,69,0,0.3);
+    }
+    .brand span { color: var(--cyan); text-shadow: 0 0 15px var(--cyan); }
+
+    .nav-links { display:flex; gap:4px; list-style:none; }
+    .nav-links a {
+      font-family: var(--font-hud);
+      color: var(--muted); text-decoration: none;
+      padding: 8px 14px;
+      font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; position: relative; transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; right: 50%;
+      height: 1px; background: var(--fire); transition: all 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--fire);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after {
+      left: 14px; right: 14px;
+    }
+    .nav-cta {
+      font-family: var(--font-hud);
+      font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--dark) !important;
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      padding: 9px 22px !important;
+      clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+      box-shadow: 0 0 20px rgba(255,69,0,0.4);
+      text-transform: uppercase; border-radius: 0 !important;
+    }
+    .nav-cta:hover { background: var(--cyan) !important; box-shadow: 0 0 25px rgba(0,245,255,0.5) !important; }
+    .nav-cta::after { display:none !important; }
+
+    /* ================================================
+       TICKER
+    ================================================ */
+    .ticker-bar {
+      margin-top: 65px;
+      background: linear-gradient(90deg, var(--fire), var(--orange), var(--cyan), var(--fire));
+      background-size: 300% 100%;
+      animation: tickerBg 6s linear infinite;
+      padding: 9px 0; overflow: hidden; white-space: nowrap;
+    }
+    @keyframes tickerBg { 0%{background-position:0 0} 100%{background-position:300% 0} }
+    .ticker-inner {
+      display: inline-block;
+      animation: tickerMove 30s linear infinite;
+      font-family: var(--font-hud); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 3px; color: #000;
+    }
+    .ticker-inner span { margin: 0 40px; }
+    @keyframes tickerMove { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ================================================
+       HERO
+    ================================================ */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, #040810 0%, #0d0500 45%, #04101a 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 50%, rgba(255,69,0,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(0,245,255,0.07) 0%, transparent 45%);
+    }
+    /* dual-color grid */
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image:
+        linear-gradient(rgba(255,69,0,0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,255,0.6) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1400px; margin: 0 auto;
+      padding: 100px 40px 60px;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(0,245,255,0.07); border: 1px solid var(--cyan);
+      color: var(--cyan); padding: 6px 18px; border-radius: 0;
+      font-family: var(--font-mono); font-size: 1.15rem; letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 24px;
+      clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-tag::before { content: '//'; color: rgba(0,245,255,0.4); }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4em, 10vw, 9em);
+      line-height: 0.92; letter-spacing: 4px;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+    .hero h1 .fire-text {
+      color: var(--fire);
+      text-shadow: 0 0 40px rgba(255,69,0,0.7), 0 0 80px rgba(255,69,0,0.3);
+    }
+    .hero h1 .cyan-text {
+      color: var(--cyan);
+      text-shadow: 0 0 30px rgba(0,245,255,0.5);
+    }
+    .hero-sub {
+      font-size: 1.8rem; color: var(--muted); margin: 20px 0 40px;
+      max-width: 550px; font-weight: 400;
+      animation: fadeUp 0.9s ease 0.4s both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.9s ease 0.6s both;
+    }
+    .btn-fire {
+      padding: 14px 38px;
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      color: #000; text-decoration: none;
+      font-family: var(--font-hud); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+      box-shadow: 0 0 25px rgba(255,69,0,0.5);
+      transition: all 0.3s; display: inline-block;
+    }
+    .btn-fire:hover {
+      background: linear-gradient(135deg, var(--orange), var(--fire));
+      box-shadow: 0 8px 35px rgba(255,69,0,0.7);
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      padding: 14px 38px;
+      background: transparent;
+      border: 1.5px solid var(--cyan); color: var(--cyan);
+      text-decoration: none;
+      font-family: var(--font-hud); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      clip-path: polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+      transition: all 0.3s; display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(0,245,255,0.1);
+      box-shadow: 0 0 25px rgba(0,245,255,0.3);
+      transform: translateY(-3px);
+    }
+
+    /* stats row */
+    .hero-stats {
+      display: flex; gap: 50px; margin-top: 60px;
+      animation: fadeUp 0.9s ease 0.8s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-hud); font-size: 2.8rem;
+      color: var(--gold); font-weight: 900;
+      text-shadow: 0 0 20px rgba(255,215,0,0.4);
+    }
+    .stat-label { color: var(--muted); font-family: var(--font-mono); font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* hero badge */
+    .hero-badge {
+      position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,245,255,0.08) 0%, rgba(255,69,0,0.08) 50%, transparent 70%);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+    .hero-badge-inner {
+      font-family: 'Bebas Neue', sans-serif; font-size: 5em;
+      color: var(--fire); text-align: center; line-height: 1;
+      text-shadow: 0 0 30px rgba(255,69,0,0.8);
+    }
+    @keyframes badgePulse {
+      0%,100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 60px rgba(255,69,0,0.15); }
+      50%      { transform: translateY(-50%) scale(1.05); box-shadow: 0 0 100px rgba(0,245,255,0.2); }
+    }
+
+    /* ================================================
+       SECTION HEADER
+    ================================================ */
+    .section-header { text-align:center; margin-bottom: 50px; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 1.2rem;
+      color: var(--pink); letter-spacing: 4px; text-transform: uppercase;
+      margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .section-label::before { content: '//'; color: rgba(255,0,110,0.45); }
+    .section-header h2 {
+      font-family: var(--font-hud);
+      font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 900;
+      letter-spacing: -1px; color: #fff;
+    }
+    .section-header h2 .accent { color: var(--cyan); text-shadow: 0 0 20px rgba(0,245,255,0.4); }
+
+    /* ================================================
+       FEATURED BANNER
+    ================================================ */
+    .featured-banner {
+      background: linear-gradient(135deg, #100500 0%, #04101a 100%);
+      border: 1px solid rgba(0,245,255,0.15);
+      clip-path: polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,30px 100%,0 calc(100% - 30px));
+      padding: 55px;
+      display: flex; align-items: center; gap: 60px;
+      position: relative; overflow: hidden;
+      margin: 0 40px 80px;
+    }
+    .featured-banner::before {
+      content: '🔥';
+      position: absolute; right: -20px; bottom: -30px;
+      font-size: 14em; opacity: 0.04; transform: rotate(-20deg);
+    }
+    .featured-content { flex: 1; }
+    .featured-content h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5em; letter-spacing: 3px; color: var(--gold);
+      text-shadow: 0 0 30px rgba(255,215,0,0.4);
+    }
+    .featured-content p {
+      color: var(--muted); font-size: 1.6rem;
+      margin: 15px 0 30px; max-width: 500px; line-height: 1.6;
+    }
+    .featured-img {
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,69,0,0.25), rgba(0,245,255,0.1), transparent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 7em; flex-shrink: 0;
+      animation: glowPulse 3s ease-in-out infinite;
+      border: 1px solid rgba(255,69,0,0.2);
+    }
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 60px rgba(255,69,0,0.2); }
+      50%      { box-shadow: 0 0 100px rgba(0,245,255,0.25), 0 0 60px rgba(255,69,0,0.2); }
+    }
+
+    /* ================================================
+       CARDS GRID
+    ================================================ */
+    section { padding: 80px 40px; max-width: 1400px; margin: 0 auto; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .ff-card {
+      background: var(--card);
+      border: 1px solid var(--border-cyan);
+      clip-path: polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);
+      overflow: hidden; transition: all 0.4s;
+      text-decoration: none; color: var(--text);
+      display: block; position: relative;
+    }
+    .ff-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,69,0,0.06) 0%, rgba(0,245,255,0.04) 100%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .ff-card:hover {
+      border-color: var(--fire);
+      box-shadow: 0 16px 50px rgba(255,69,0,0.15), 0 0 30px rgba(0,245,255,0.08);
+      transform: translateY(-6px);
+    }
+    .ff-card:hover::before { opacity: 1; }
+    .ff-card:hover .card-img-wrap img { transform: scale(1.08); }
+
+    .card-img-wrap { height: 200px; overflow: hidden; position: relative; }
+    .card-img-wrap img { width:100%; height:100%; object-fit:cover; transition: transform 0.5s; }
+    .card-img-wrap::after {
+      content: ''; position: absolute; bottom:0; left:0; right:0; height: 60px;
+      background: linear-gradient(transparent, var(--card));
+    }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--fire); color: #000;
+      padding: 4px 12px;
+      font-family: var(--font-mono); font-size: 0.75em; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; z-index: 1;
+      clip-path: polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px);
+    }
+    .card-body { padding: 20px 22px 24px; }
+    .card-category {
+      color: var(--cyan); font-family: var(--font-mono);
+      font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .card-title { font-family: var(--font-hud); font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .card-desc { color: var(--muted); font-size: 1.35rem; line-height: 1.6; }
+    .card-arrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--fire); font-family: var(--font-hud); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 1px; margin-top: 16px; transition: gap 0.3s;
+    }
+    .ff-card:hover .card-arrow { gap: 14px; }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid var(--border-cyan);
+      padding: 60px 40px 30px;
+    }
+    .footer-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.5em;
+      color: var(--fire); margin-bottom: 15px; letter-spacing: 3px;
+    }
+    .footer-about { color: var(--muted); line-height: 1.7; font-size: 1.4rem; }
+    .footer-col h4 {
+      font-family: var(--font-hud); font-size: 0.8em; letter-spacing: 3px;
+      color: var(--cyan); margin-bottom: 20px; text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-family: var(--font-mono); color: var(--muted);
+      text-decoration: none; transition: color 0.3s; font-size: 1.3rem;
+    }
+    .footer-col ul li a:hover { color: var(--fire); }
+    .footer-bottom {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border-cyan); padding-top: 25px;
+      color: var(--muted); font-family: var(--font-mono); font-size: 1.2rem;
+    }
+    .footer-bottom span { color: var(--cyan); }
+    .social-links { display: flex; gap: 14px; }
+    .social-links a {
+      width: 40px; height: 40px;
+      background: rgba(0,245,255,0.06); border: 1px solid var(--border-cyan);
+      clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cyan); text-decoration: none; transition: all 0.3s; font-size: 1.4rem;
+    }
+    .social-links a:hover { background: var(--fire); color: #000; border-color: var(--fire); }
+
+    /* back to top */
+    .btt {
+      position: fixed; bottom: 30px; right: 30px;
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--fire), var(--orange));
+      color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 900;
+      clip-path: polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+      z-index: 200; text-decoration: none;
+      opacity: 0; visibility: hidden; transition: 0.3s;
+      box-shadow: 0 0 20px rgba(255,69,0,0.4);
+    }
+    .btt.show { opacity: 1; visibility: visible; }
+    .btt:hover { background: var(--cyan); box-shadow: 0 0 25px rgba(0,245,255,0.5); }
+
+    /* scroll-reveal */
+    [data-r] { opacity:0; transform:translateY(30px); transition:opacity .6s ease,transform .6s ease; }
+    [data-r=left]  { transform:translateX(-30px); }
+    [data-r=right] { transform:translateX(30px); }
+    [data-r].on    { opacity:1; transform:translate(0); }
+
+    /* ================================================
+       ANIMATIONS
+    ================================================ */
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ================================================
+       RESPONSIVE
+    ================================================ */
+    @media (max-width: 900px) {
+      .hero-badge { display:none; }
+      .hero-stats { gap:25px; }
+      .featured-banner { flex-direction:column; padding:40px; text-align:center; margin:0 20px 60px; }
+      .featured-img { width:160px; height:160px; font-size:5em; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:30px; }
+      section { padding:60px 20px; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display:none; }
+      .hero h1 { font-size:3.5em; }
+      .footer-inner { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:15px; text-align:center; }
+      .hero-stats { gap:18px; flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== CUSTOM CURSOR ====== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- ====== NAV ====== -->
+<nav>
+  <div class="nav-inner">
+    <a href="Home.html" class="brand">FREE<span>FIRE</span></a>
+    <ul class="nav-links">
+      <li><a href="Home.html" class="active">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="upcoming.html">Upcoming</a></li>
+      <li><a href="ff-online.html">FF Online</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="#play" class="nav-cta">Play Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ====== TICKER ====== -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span>🔥 NEW SEASON STARTS NOW</span>
+    <span>🏆 WORLD SERIES 2026 REGISTRATIONS OPEN</span>
+    <span>⚡ OB48 UPDATE — NEW CHARACTERS & SKINS</span>
+    <span>💎 RAMPAGE EVENT — 50,000 DIAMONDS UP FOR GRABS</span>
+    <span>🎯 RANKED SEASON RESET — CLIMB HEROIC</span>
+    <span>🔥 NEW SEASON STARTS NOW</span>
+    <span>🏆 WORLD SERIES 2026 REGISTRATIONS OPEN</span>
+    <span>⚡ OB48 UPDATE — NEW CHARACTERS & SKINS</span>
+    <span>💎 RAMPAGE EVENT — 50,000 DIAMONDS UP FOR GRABS</span>
+    <span>🎯 RANKED SEASON RESET — CLIMB HEROIC</span>
+  </div>
+</div>
+
+<!-- ====== HERO ====== -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Season 2026 — OB48 Live</div>
+    <h1>SURVIVE.<br><span class="fire-text">DOMINATE.</span><br><span class="cyan-text">CONQUER.</span></h1>
+    <p class="hero-sub">The ultimate battle royale experience. 50 players, one island, only one champion walks away.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-fire">⚡ Play Free Fire</a>
+      <a href="events.html" class="btn-outline">View Events</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item" data-r="bottom">
+        <div class="stat-num">1B+</div>
+        <div class="stat-label">Downloads</div>
+      </div>
+      <div class="stat-item" data-r="bottom">
+        <div class="stat-num">150M</div>
+        <div class="stat-label">Active Players</div>
+      </div>
+      <div class="stat-item" data-r="bottom">
+        <div class="stat-num">130+</div>
+        <div class="stat-label">Countries</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="hero-badge-inner">FF<br>2026</div>
+  </div>
+</div>
+
+<!-- ====== FEATURED BANNER ====== -->
+<div class="featured-banner" data-r="bottom">
+  <div class="featured-content">
+    <h2>🏆 World Series 2026</h2>
+    <p>The biggest Free Fire tournament of the year is here. 48 teams, $2,000,000 prize pool, one legendary champion. Watch live or register your squad now.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="events.html" class="btn-fire">View Tournament</a>
+      <a href="upcoming.html" class="btn-outline">Register Team</a>
+    </div>
+  </div>
+  <div class="featured-img">🔥</div>
+</div>
+
+<!-- ====== CARDS SECTION ====== -->
+<section>
+  <div class="section-header" data-r="bottom">
+    <div class="section-label">Explore</div>
+    <h2>What's <span class="accent">Happening</span></h2>
+  </div>
+  <div class="cards-grid">
+
+    <a href="shop.html" class="ff-card" data-r="left">
+      <div class="card-img-wrap">
+        <div class="card-badge">💎 Shop</div>
+        <img src="https://placehold.co/400x200/0d0500/ff4500?text=FF+SHOP" alt="Shop"
+             onerror="this.style.background='linear-gradient(135deg,#1a0500,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">Store</div>
+        <div class="card-title">Diamond Shop & Bundles</div>
+        <div class="card-desc">Exclusive character bundles, weapon skins, and limited edition cosmetics. Spend diamonds, look legendary.</div>
+        <div class="card-arrow">Browse Shop <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="events.html" class="ff-card" data-r="bottom">
+      <div class="card-img-wrap">
+        <div class="card-badge">🔴 Live</div>
+        <img src="https://placehold.co/400x200/001a05/00ff88?text=FF+EVENTS" alt="Events"
+             onerror="this.style.background='linear-gradient(135deg,#001a05,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">Events</div>
+        <div class="card-title">Active Events & Missions</div>
+        <div class="card-desc">Complete missions, earn rewards. Daily, weekly and seasonal events with massive prizes and exclusive drops.</div>
+        <div class="card-arrow">Join Event <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="news.html" class="ff-card" data-r="right">
+      <div class="card-img-wrap">
+        <div class="card-badge">📰 News</div>
+        <img src="https://placehold.co/400x200/00051a/00f5ff?text=FF+NEWS" alt="News"
+             onerror="this.style.background='linear-gradient(135deg,#00051a,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">News</div>
+        <div class="card-title">Latest Updates & Patches</div>
+        <div class="card-desc">Stay ahead with patch notes, character updates, balance changes, and the latest game-changing news.</div>
+        <div class="card-arrow">Read News <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="upcoming.html" class="ff-card" data-r="left">
+      <div class="card-img-wrap">
+        <div class="card-badge">⏳ Soon</div>
+        <img src="https://placehold.co/400x200/1a001a/cc00ff?text=UPCOMING" alt="Upcoming"
+             onerror="this.style.background='linear-gradient(135deg,#1a001a,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">Upcoming</div>
+        <div class="card-title">What's Coming Next</div>
+        <div class="card-desc">Sneak peeks at upcoming characters, maps, and features dropping in the next season update.</div>
+        <div class="card-arrow">See Leaks <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="ff-online.html" class="ff-card" data-r="bottom">
+      <div class="card-img-wrap">
+        <div class="card-badge">🌐 Online</div>
+        <img src="https://placehold.co/400x200/001a1a/00f5ff?text=FF+ONLINE" alt="FF Online"
+             onerror="this.style.background='linear-gradient(135deg,#001a1a,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">FF Online</div>
+        <div class="card-title">Play FF In Browser</div>
+        <div class="card-desc">Access Free Fire via browser, check server status, live match stats, and online player leaderboards.</div>
+        <div class="card-arrow">Go Online <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+    <a href="games.html" class="ff-card" data-r="right">
+      <div class="card-img-wrap">
+        <div class="card-badge">🎮 Games</div>
+        <img src="https://placehold.co/400x200/1a1a00/ffcc00?text=GAMES" alt="Games"
+             onerror="this.style.background='linear-gradient(135deg,#1a1a00,#040810)';this.src=''">
+      </div>
+      <div class="card-body">
+        <div class="card-category">Games</div>
+        <div class="card-title">Game Modes & Maps</div>
+        <div class="card-desc">Explore all game modes — Clash Squad, Battle Royale, Lone Wolf, CS Ranked and more explosive action.</div>
+        <div class="card-arrow">Play Now <i class="fas fa-arrow-right"></i></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">FREE FIRE</div>
+      <p class="footer-about">The world's most downloaded mobile battle royale. Survive, dominate, conquer — every match, every day. Made for champions.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="upcoming.html">Upcoming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Play</h4>
+      <ul>
+        <li><a href="ff-online.html">FF Online</a></li>
+        <li><a href="games.html">Game Modes</a></li>
+        <li><a href="#">Download App</a></li>
+        <li><a href="#">Ranked Mode</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 <span>Free Fire Fan Hub</span> — MG ESPORT. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-youtube"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-discord"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="btt" id="btt">↑</a>
+
+<!-- ====== JS ====== -->
+<script>
+  /* ---- Custom Cursor (from ff.html) ---- */
+  const cur  = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+
+  document.addEventListener('mousemove', e => {
+    cur.style.left  = e.clientX + 'px';
+    cur.style.top   = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top  = e.clientY + 'px';
+    }, 80);
+  });
+
+  // cursor changes color on fire buttons, ring enlarges on all clickable
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.classList.add('active');
+      // if it's a fire-colored button, make dot cyan instead
+      if (el.classList.contains('btn-fire') || el.classList.contains('nav-cta')) {
+        cur.style.background = 'var(--cyan)';
+        cur.style.boxShadow  = '0 0 18px var(--cyan)';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.classList.remove('active');
+      cur.style.background = 'var(--fire)';
+      cur.style.boxShadow  = '0 0 18px var(--fire), 0 0 35px rgba(255,69,0,0.5)';
+    });
+  });
+
+  /* ---- Back-to-Top ---- */
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 300));
+  btt.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---- Scroll-Reveal ---- */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('on');
+        obs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('[data-r]').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
